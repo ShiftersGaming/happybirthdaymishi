@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Mishi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --paper: #fffdf9;
+      --ink: #2a2623;
+      --muted: #6e655f;
+      --accent: #b86b52;
+      --border: #e8e0d5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.75;
+      padding: 2rem 1.25rem 5rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3.5rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 1.1rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 2rem;
+      font-size: 1.02rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.75rem 1.6rem;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Memory Strip */
+    .memories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin: 2rem 0 4.5rem;
+    }
+
+    .polaroid {
+      background: var(--paper);
+      padding: 0.75rem 0.75rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(42, 38, 35, 0.04);
+      transition: transform 0.3s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .polaroid:nth-child(even) {
+      transform: translateY(10px);
+    }
+
+    .polaroid:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .polaroid:nth-child(even):hover {
+      transform: translateY(6px);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+      background: #141215;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .caption span {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Letter Section */
+    .letter-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: clamp(2rem, 5vw, 3.75rem);
+      box-shadow: 0 14px 40px rgba(42, 38, 35, 0.05);
+      margin-bottom: 4rem;
+    }
+
+    .letter-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.35rem;
+      font-size: 1.02rem;
+      color: #35302c;
+    }
+
+    .letter-ps {
+      margin-top: 1.6rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.98rem;
+      color: #35302c;
+    }
+
+    .letter-signoff {
+      margin-top: 2.25rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-style: italic;
+    }
+
+    /* Interactive Notes */
+    .notes-section {
+      text-align: center;
+    }
+
+    .notes-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .notes-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .note-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .note-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .note-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .note-content {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .note-box.open .note-content {
+      display: block;
+    }
+
+    /* Lightbox Modal for Screenshots */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 23, 21, 0.82);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 460px;
+      max-height: 90vh;
+      background: var(--paper);
+      padding: 0.9rem;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto 0.65rem;
+    }
+
+    .lightbox-caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -0.75rem;
+      right: -0.75rem;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .memories, .notes-grid {
+        grid-template-columns: 1fr;
+      }
+      .polaroid:nth-child(even) {
+        transform: none;
+      }
+      .polaroid:nth-child(even):hover {
+        transform: translateY(-4px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <!-- 1. Opening -->
+    <header class="hero">
+      <p class="eyebrow">A Small Corner of the Internet For You</p>
+      <h1>Happy Birthday, Mishi</h1>
+      <p class="subtitle">
+        Texts disappear too fast, so I wanted to put a few memories and a proper note somewhere you can come back to whenever you want.
+      </p>
+      <a href="#letter" class="cta-btn">Read the letter ↓</a>
+    </header>
+
+    <!-- 2. Memory Strip -->
+    <section class="memories" aria-label="Favorite chat memories">
+      <article class="polaroid" onclick="openLightbox('memory-1.jpg', '“Ab im ZINDAAA” — one of the moments I was just so glad you were here.')">
+        <div class="photo-frame">
+          <img src="memory-1.jpg" alt="Chat screenshot saying Ab im ZINDAAA" />
+        </div>
+        <p class="caption">
+          “Ab im ZINDAAA” — glad you were here.
+          <span>Click to view full screenshot</span>
+        </p>
+      </article>
+
+      <article class="polaroid" onclick="openLightbox('memory-2.png', '“Mera yar is so long 😭😭” — classic chaotic back-and-forth.')">
+        <div class="photo-frame">
+          <img src="memory-2.png" alt="Chat screenshot saying Mera yar is so long" />
+        </div>
+        <p class="caption">
+          “Mera yar is so long 😭😭” — pure chaos.
+          <span>Click to view full screenshot</span>
+        </p>
+      </article>
+
+      <article class="polaroid" onclick="openLightbox('memory-3.jpg', '“Legit 0 probability” vs. you claiming you could make a straight woman question it.')">
+        <div class="photo-frame">
+          <img src="memory-3.jpg" alt="Chat screenshot debating probability" />
+        </div>
+        <p class="caption">
+          “Legit 0 probability” — never backing down.
+          <span>Click to view full screenshot</span>
+        </p>
+      </article>
+
+      <article class="polaroid" onclick="openLightbox('memory-4.jpg', 'What mangoes think about — competing on juiciness and shade.')">
+        <div class="photo-frame">
+          <img src="memory-4.jpg" alt="Chat screenshot about what mangoes think about" />
+        </div>
+        <p class="caption">
+          The deep lore of what mangoes think about.
+          <span>Click to view full screenshot</span>
+        </p>
+      </article>
+    </section>
+
+    <!-- 3. The Letter -->
+    <article id="letter" class="letter-card">
+      <div class="letter-date">November 28</div>
+      <h2 class="letter-greeting">Happy birthday Mishi,</h2>
+      <div class="letter-body">
+        <p>
+          I've only known you for little over an year but it genuinely feels like I've known you for a lifetime. You were there for me at my worst, my lowest lows and at times I wish I was gone. I try and do it enough but nothing that can be put into words or actions could ever embody how greatful I am for you. Over the few months we've known each other, talking to you felt like the highlight of my day, a moment I would spend my entire day yearning for, waiting for you to come online ever since we started speaking. Every time I got to VC with you felt so nice even if it was only for a few minutes (and every time I ALMOST got to VC with you felt even worse but that's another story).
+        </p>
+        <p>
+          I also want to remind you of the few things you've achieved recently so this letter can serve as motivation whenever you're feeling blue (either read this or message me, I'm always here for you). Everyone in your family severely underestimated you, you overcame extraordinary circumstances, worked extremely hard and finally managed to get into one of the best universities in your country. Every time you doubt yourself, every time you feel like you won't be able to succeed just think about how you thought the same when you were trying to get into NUST.
+        </p>
+        <p>
+          Lastly I just want to thank you for your positivity and optimism, thank you for being an angel in a world that resembles hell, and thank you for never giving up on me despite me being an insufferable bitch at times. If it weren't for you, I probably would have killed myself long ago.
+        </p>
+        <p class="letter-ps">
+          <strong>P.S.</strong> Go have one of the pizzas you owe me as a birthday gift 😛
+        </p>
+      </div>
+      <div class="letter-signoff">
+        Always here for you,<br />
+        Shifty
+      </div>
+    </article>
+
+    <!-- 4. Interactive "Open When" Cards -->
+    <section class="notes-section">
+      <h3 class="notes-title">A few extra notes</h3>
+      <p class="notes-sub">Click any card to open it</p>
+
+      <div class="notes-grid">
+        <div class="note-box" onclick="this.classList.toggle('open')">
+          <div class="note-label">
+            <span>When you doubt yourself</span>
+            <span>+</span>
+          </div>
+          <div class="note-content">
+            Remember how much you doubted yourself getting into NUST—and then you did it anyway despite everyone underestimating you.
+          </div>
+        </div>
+
+        <div class="note-box" onclick="this.classList.toggle('open')">
+          <div class="note-label">
+            <span>When you're feeling blue</span>
+            <span>+</span>
+          </div>
+          <div class="note-content">
+            Either re-read this or message me right away. You don't have to carry everything alone—I'm always here for you.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close screenshot" onclick="document.getElementById('lightbox').classList.remove('open')">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, caption) {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.src = src;
+      img.alt = caption;
+      cap.textContent = caption;
+      box.classList.add('open');
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox') {
+        event.currentTarget.classList.remove('open');
+      }
+    }
+  </script>
+
+</body>
+</html>
